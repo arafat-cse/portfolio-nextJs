@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Approach, ContactCta, ServiceCards } from "@/components/blocks";
 import { PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata: Metadata = pageMeta(
+  "/services",
+  "Digital marketing services",
+  "Marketing strategy, content writing, video editing, social media and digital advertising by Farjana Easmin Mim in Dhaka.",
+);
 
 export default function ServicesPage() {
   return (

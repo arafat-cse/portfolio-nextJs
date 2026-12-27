@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Approach, ContactCta, Education, Experience, Photo, Stats } from "@/components/blocks";
 import { PageHeader, Section } from "@/components/ui";
 import { profile } from "@/content";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = pageMeta(
+  "/about",
+  "About",
+  "Farjana Easmin Mim is a digital marketing manager in Dhaka with 4+ years across B2B machinery, smart home automation and lifestyle brands.",
+);
 
 export default function AboutPage() {
   return (

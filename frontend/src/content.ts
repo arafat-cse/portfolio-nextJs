@@ -74,15 +74,13 @@ export const education = {
 
 export const whatsapp = "https://wa.me/8801323481669";
 
-export const rotatingWords = ["reach", "engagement", "awareness", "sales story"];
-
 export const tags = ["Content writing", "Video editing", "Visual design", "Brand promotion", "Campaign planning"];
 
 export const approach = [
-  { title: "Strategy", description: "Understanding the brand, the audience and the commercial goal first." },
-  { title: "Content", description: "Turning the plan into copy, visuals and video." },
-  { title: "Promotion", description: "Running it across social media and paid channels." },
-  { title: "Improvement", description: "Watching how people respond and adjusting the next round." },
+  { title: "Strategy", description: "I start with the product, who buys it and what the business needs to sell." },
+  { title: "Content", description: "Then I write the copy, design the visuals and edit the video." },
+  { title: "Promotion", description: "The campaign goes out on social media and paid ads." },
+  { title: "Improvement", description: "I check how people respond and change the next round." },
 ];
 
 export const faq = [
@@ -99,4 +97,25 @@ export const faq = [
     answer: "A B.Sc. in Computer Science and Engineering from European University of Bangladesh.",
   },
   { question: "Where are you based?", answer: "Mirpur, Dhaka, Bangladesh." },
+];
+
+// Only add a client you have really worked with. Logos go in /public/clients.
+export const clients = [
+  { name: "Trust Machinery Company Limited", logo: "/clients/trust-machineries.webp", sector: "B2B machinery" },
+  { name: "Automated Home Automation", logo: "/clients/automate.webp", sector: "Smart home automation" },
+  { name: "Glowin BD", logo: "", sector: "Consumer and lifestyle" },
+];
+
+// Vercel provides the production domain (custom domain included) at build time.
+export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
+// Only reviews a client really gave and agreed to publish. The section shows once this has entries.
+export const reviews: { text: string; name: string; company: string }[] = [];
+
+export const industries = [
+  { name: "B2B machinery", work: "Social media copy and promotional material that make industrial products clear to buyers." },
+  { name: "Smart home automation", work: "Campaign ideas and edited videos that show what a smart home product does." },
+  { name: "Consumer and lifestyle", work: "Creatives and promotional launches that build brand awareness with retail audiences." },
 ];

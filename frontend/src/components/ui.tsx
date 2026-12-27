@@ -18,7 +18,7 @@ export function Section({
         <header className="mx-auto mb-12 max-w-2xl text-center">
           <p className="eyebrow">{eyebrow}</p>
           <h2 className="mt-3 text-3xl font-bold md:text-4xl">
-            {title} {accent && <span className="text-orange">{accent}</span>}
+            {title} {accent && <span className="text-accent">{accent}</span>}
           </h2>
         </header>
         {children}

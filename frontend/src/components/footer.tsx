@@ -6,7 +6,7 @@ const tel = profile.phone.replace(/[^+\d]/g, "");
 export function Footer() {
   return (
     <>
-      <footer className="bg-navy-deep text-sm text-white/75">
+      <footer className="border-t border-line bg-[#080c18] text-sm text-white/75">
         <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="font-display text-lg font-bold text-white">{profile.name}</p>
@@ -19,6 +19,8 @@ export function Footer() {
             <ul className="mt-3 space-y-2">
               <li><Link href="/about" className="hover:text-white">About</Link></li>
               <li><Link href="/services" className="hover:text-white">Services</Link></li>
+              <li><Link href="/clients" className="hover:text-white">Clients</Link></li>
+              <li><Link href="/blog" className="hover:text-white">Blog</Link></li>
               <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
             </ul>
           </div>
@@ -43,6 +45,9 @@ export function Footer() {
           <p className="wrap py-5">© {new Date().getFullYear()} {profile.name}</p>
         </div>
       </footer>
+      <a href="#main" aria-label="Back to top" className="fixed bottom-24 right-6 z-30 grid size-11 place-items-center rounded-full bg-primary text-lg text-white shadow-lg">
+        ↑
+      </a>
       <a
         href={whatsapp}
         target="_blank"

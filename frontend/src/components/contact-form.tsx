@@ -37,7 +37,7 @@ export function ContactForm() {
       </button>
       <p className="text-sm text-muted">
         Nothing opens? Write to{" "}
-        <a className="font-semibold text-orange underline" href={`mailto:${profile.email}`}>
+        <a className="font-semibold text-accent underline" href={`mailto:${profile.email}`}>
           {profile.email}
         </a>
         .

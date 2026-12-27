@@ -4,9 +4,9 @@
 - Shudhu `frontend/` upload hobe. Kono API, database ba env lagbe na
 - Shob text `frontend/src/content.ts` e, chobi `frontend/public/` e
 - Content shudhu CV theke. Banano number, project, review ba blog nei
-- Pages: `/`, `/about`, `/services`, `/contact`
+- Pages: `/`, `/about`, `/services`, `/clients`, `/blog`, `/contact`
 - Contact form visitor-er email app khule message ready kore dey
-- Design: ashiksamir.com follow (navy + orange, Poppins, pill button, rounded card, counter band, 4 step, FAQ, navy footer). Oder text, chobi, logo, number noy
+- Design: ashiksamir.com follow (dark navy #0B1020 + purple #7C3AED, Poppins, pill button, rounded card, counter band, 4 step, FAQ, navy footer). Oder text, chobi, logo, number noy
 
 ## Pore lagle
 - `backend/` (Laravel API) folder-e ache, ekhon use hocche na

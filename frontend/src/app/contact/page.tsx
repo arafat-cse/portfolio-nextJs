@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ContactForm } from "@/components/contact-form";
 import { PageHeader } from "@/components/ui";
 import { profile, whatsapp } from "@/content";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = pageMeta(
+  "/contact",
+  "Contact",
+  "Contact Farjana Easmin Mim, digital marketing manager in Mirpur, Dhaka, by email, phone or WhatsApp.",
+);
 
 export default function ContactPage() {
   return (
@@ -21,7 +26,7 @@ export default function ContactPage() {
           ].map(([label, text, href]) => (
             <li key={label} className="card">
               <p className="eyebrow">{label}</p>
-              <a href={href} className="mt-1 block break-words font-semibold text-navy">{text}</a>
+              <a href={href} className="mt-1 block break-words font-semibold text-white">{text}</a>
             </li>
           ))}
         </ul>

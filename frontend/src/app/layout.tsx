@@ -2,22 +2,35 @@ import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { profile } from "@/content";
+import { education, profile, services, siteUrl } from "@/content";
 import "./globals.css";
 
 const heading = Poppins({ variable: "--font-heading", subsets: ["latin"], weight: ["600", "700", "800"] });
 const body = Inter({ variable: "--font-body", subsets: ["latin"] });
 
+const title = `${profile.name} | ${profile.role} in Dhaka`;
+
 export const metadata: Metadata = {
-  // Vercel sets this variable at build time, so link previews get the right address.
-  metadataBase: new URL(
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000",
-  ),
-  title: { default: `${profile.name}, ${profile.role}`, template: `%s | ${profile.name}` },
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: `%s | ${profile.name}` },
   description: profile.intro,
-  openGraph: { images: [profile.photo] },
+  authors: [{ name: profile.name }],
+  twitter: { card: "summary" },
+};
+
+/** Tells search engines who this site is about. */
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  url: siteUrl,
+  image: `${siteUrl}${profile.photo}`,
+  email: `mailto:${profile.email}`,
+  telephone: profile.phone,
+  address: { "@type": "PostalAddress", addressLocality: "Mirpur, Dhaka", addressCountry: "BD" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
+  knowsAbout: services.flatMap((s) => (s.icon === "code" ? [] : s.points)),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -32,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       </body>
     </html>
   );
