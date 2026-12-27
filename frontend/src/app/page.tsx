@@ -13,9 +13,8 @@ export default function Home() {
     <>
       <section className="wrap grid items-center gap-12 py-14 md:grid-cols-12 md:py-20">
         <div className="md:col-span-7">
-          <p className="pill inline-block !text-xs sm:!text-sm">{profile.role} · Dhaka</p>
           {/* Always three lines: the size scales with the screen so no line wraps. */}
-          <h1 className="mt-6 whitespace-nowrap text-[length:clamp(1.3rem,6.7vw,2.75rem)] font-extrabold md:text-[length:clamp(1.9rem,3.8vw,3rem)]">
+          <h1 className="whitespace-nowrap text-[length:clamp(1.3rem,6.7vw,2.75rem)] font-extrabold md:text-[length:clamp(1.9rem,3.8vw,3rem)]">
             <span className="block">Digital marketing that</span>
             <span className="block">makes your product</span>
             <span className="block text-accent">easy to understand.</span>

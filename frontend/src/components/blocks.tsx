@@ -22,16 +22,25 @@ export function ClientLogo({ client }: { client: (typeof clients)[number] }) {
 }
 
 export function Clients() {
+  // Up to five fit in a still row; more than that slides by itself.
+  const slide = clients.length > 5;
+  const items = slide ? [...clients, ...clients] : clients;
   return (
     <div className="wrap pb-14 text-center">
       <h2 className="eyebrow">Brands I&apos;ve worked with</h2>
-      <ul className="mt-6 flex flex-wrap items-stretch justify-center gap-4">
-        {clients.map((c) => (
-          <li key={c.name} className="grid h-24 w-40 place-items-center rounded-xl bg-white px-4 py-3 sm:w-48">
-            <ClientLogo client={c} />
-          </li>
-        ))}
-      </ul>
+      <div className={slide ? "marquee mt-6" : "mt-6"}>
+        <ul className={slide ? "" : "flex flex-wrap justify-center gap-y-4"}>
+          {items.map((c, i) => (
+            <li
+              key={i}
+              aria-hidden={i >= clients.length}
+              className="mr-4 grid h-24 w-40 shrink-0 place-items-center rounded-xl bg-white px-4 py-3 sm:w-48"
+            >
+              <ClientLogo client={c} />
+            </li>
+          ))}
+        </ul>
+      </div>
       <Link href="/clients" className="btn-outline mt-8">
         See all clients
       </Link>

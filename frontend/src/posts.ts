@@ -3,6 +3,9 @@ export type Post = {
   slug: string;
   title: string;
   category: string;
+  date: string;
+  image: string;
+  imageAlt: string;
   excerpt: string;
   sections: { heading?: string; text: string }[];
 };
@@ -12,6 +15,9 @@ export const posts: Post[] = [
     slug: "facebook-page-marketing-small-business",
     title: "Facebook page marketing for a small business: where to start",
     category: "Social media",
+    date: "2026-12-27",
+    image: "/blog/facebook-page.svg",
+    imageAlt: "A business page on a phone with a customer message",
     excerpt: "Before spending on ads, make sure a visitor can tell what you sell and how to buy it.",
     sections: [
       { text: "Many small businesses in Bangladesh sell through a Facebook page. Before paying to send people there, open the page as a stranger would." },
@@ -24,6 +30,9 @@ export const posts: Post[] = [
     slug: "product-video-first-three-seconds",
     title: "Product videos: what to do with the first three seconds",
     category: "Video",
+    date: "2026-12-27",
+    image: "/blog/product-video.svg",
+    imageAlt: "A video frame with the first three seconds marked",
     excerpt: "People decide very quickly whether to keep watching. Show the product and the problem at once.",
     sections: [
       { text: "A product video usually plays in a feed, between other things, often with the sound off. The opening has to work under those conditions." },
@@ -36,6 +45,9 @@ export const posts: Post[] = [
     slug: "boost-post-or-ads-manager",
     title: "Boost post or Ads Manager: which should you use?",
     category: "Paid ads",
+    date: "2026-12-27",
+    image: "/blog/ads-manager.svg",
+    imageAlt: "An ad creative next to a results chart",
     excerpt: "Boosting is quick. Ads Manager gives you control over the goal, the audience and the test.",
     sections: [
       { text: "Both spend money to show your content to more people. The difference is how much you can decide." },
@@ -48,3 +60,6 @@ export const posts: Post[] = [
 
 export const readMinutes = (p: Post) =>
   Math.max(1, Math.ceil(p.sections.map((s) => s.text).join(" ").split(/\s+/).length / 200));
+
+export const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
