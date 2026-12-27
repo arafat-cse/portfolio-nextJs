@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #fbfbfa;
+  --surface: #f1f1ee;
+  --ink: #16171a;
+  --muted: #5b5e66;
+  --line: #dcdcd6;
+  --accent: #1d43c4;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #101114;
+    --surface: #181a1f;
+    --ink: #e9e9e6;
+    --muted: #a0a3ab;
+    --line: #2b2e35;
+    --accent: #8ea6ff;
+    --on-accent: #0c1022;
+    --danger: #ff9a92;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #101114;
+  --surface: #181a1f;
+  --ink: #e9e9e6;
+  --muted: #a0a3ab;
+  --line: #2b2e35;
+  --accent: #8ea6ff;
+  --on-accent: #0c1022;
+  --danger: #ff9a92;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-code);
+}
+
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading), sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .label {
+    @apply font-mono text-xs uppercase tracking-widest text-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-sm bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-opacity hover:opacity-85 disabled:opacity-60;
+  }
+  .link {
+    @apply font-semibold underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-accent;
+  }
+  .field {
+    @apply mt-2 w-full rounded-sm border border-line bg-paper px-3 py-3 text-base;
+  }
+}
